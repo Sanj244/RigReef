@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>AquaGuard AI</title>
+<style>
+  body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #0f172a;
+    color: white;
+  }
+
+  .header {
+    padding: 15px;
+    background: #020617;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .status {
+    padding: 8px 16px;
+    border-radius: 10px;
+    font-weight: bold;
+  }
+
+  .critical { background: red; }
+  .warning { background: orange; }
+  .healthy { background: green; }
+
+  .container {
+    display: grid;
+    grid-template-columns: 25% 75%;
+    height: calc(100vh - 60px);
+  }
+
+  .controls {
+    padding: 20px;
+    background: #1e293b;
+  }
+
+  .controls input, .controls button {
+    width: 100%;
+    margin: 10px 0;
+    padding: 8px;
+  }
+
+  .dashboard {
+    padding: 20px;
+  }
+
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+  }
+
+  .card {
+    background: #1e293b;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+  }
+
+  .alerts {
+    margin-top: 20px;
+    background: #1e293b;
+    padding: 15px;
+    border-radius: 10px;
+  }
+
+  .map {
+    margin-top: 20px;
+    height: 200px;
+    background: #334155;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+  }
+
+</style>
+</head>
+
+<body>
+
+<div class="header">
+  <h2>🌊 AquaGuard AI</h2>
+  <div class="status critical">CRITICAL 🚨</div>
+</div>
+
+<div class="container">
+
+  <!-- LEFT PANEL -->
+  <div class="controls">
+    <h3>🎮 Controls</h3>
+
+    <label>Upload Image</label>
+    <input type="file">
+
+    <label>Pollution</label>
+    <input type="range">
+
+    <label>Temperature</label>
+    <input type="range">
+
+    <button onclick="simulateSpill()">🛢️ Oil Spill</button>
+    <button onclick="simulateFishing()">🚢 Fishing Intrusion</button>
+  </div>
+
+  <!-- RIGHT PANEL -->
+  <div class="dashboard">
+
+    <!-- CARDS -->
+    <div class="cards">
+      <div class="card">🧴 Pollution<br><span id="pollution">0.6</span></div>
+      <div class="card">🐠 Biodiversity<br><span id="bio">0.4</span></div>
+      <div class="card">🎣 Resource<br><span id="resource">0.7</span></div>
+      <div class="card">🧠 Resilience<br><span id="resilience">0.5</span></div>
+    </div>
+
+    <!-- ALERTS -->
+    <div class="alerts" id="alerts">
+      <h3>🚨 Alerts</h3>
+      <p>No critical issues</p>
+    </div>
+
+    <!-- MAP -->
+    <div class="map">
+      🗺️ Ocean Map (Rig Location + Zones)
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+
+function updateSystem(p, b, r) {
+  let resilience = (0.4*(1-p) + 0.3*b + 0.3*(1-r)).toFixed(2);
+
+  document.getElementById("pollution").innerText = p;
+  document.getElementById("bio").innerText = b;
+  document.getElementById("resource").innerText = r;
+  document.getElementById("resilience").innerText = resilience;
+
+  if (resilience < 0.4) {
+    document.getElementById("alerts").innerHTML =
+      "<h3>🚨 ALERT</h3><p>Critical ecosystem stress detected!</p>";
+  }
+}
+
+function simulateSpill() {
+  updateSystem(0.9, 0.2, 0.8);
+}
+
+function simulateFishing() {
+  updateSystem(0.6, 0.5, 0.9);
+}
+
+</script>
+
+</body>
+</html>
